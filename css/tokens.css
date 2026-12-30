@@ -1,14 +1,14 @@
 /* 피그마 변수·글자 스타일과 같은 값 (2026-12-30 기준, Home 4:32167)
    색 이름과 값은 design-system/tokens.css와 같다. 글자 크기, 서체(Newsreader), 라운드는 피그마 쪽 값이 새것이다. */
 @font-face{font-family:"Pretendard Variable";src:url(../fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
-@font-face{font-family:Newsreader;src:url(../fonts/Newsreader-latin.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Newsreader;src:url(../fonts/Newsreader-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   color-scheme:light;
   /* 색 */
   --ground:#f4f4f4; --surface:#fff; --inverse:#2e2930; --on-inverse:#f4f4f4;
   --ink:#2e2930; --ink-2:#4f4c50; --ink-3:#666367;
-  --line:#dadada; --accent:#554fa3; --error:#b3261e;
+  --line:#dadada; --line-strong:#807d81; --accent:#554fa3; --wisteria:#b3b0e2; --error:#b3261e; --error-soft:#ffb4ab;
   /* 간격 */
   --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-24:24px;
   --space-32:32px; --space-48:48px; --space-72:72px; --space-112:112px;
@@ -17,6 +17,8 @@
   /* 서체 */
   --font-sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
   --font-meta:Newsreader,"Pretendard Variable",serif;
+  /* 굵은 글자(피그마 font-weight/bold) */
+  --bold:700;
   /* 글자 크기 */
   --display-xl:56px; --display-md:40px; --heading-1:32px; --heading-2:26px; --heading-3:22px;
   --body-lg:22px; --body:20px; --body-sm:18px; --label:15px; --meta-lg:24px; --meta:16px;
@@ -30,13 +32,13 @@
   :root{--display-xl:36px;--display-md:28px;--heading-1:24px;--heading-2:21px;--heading-3:20px;--body-lg:17px;--body:16px;--gutter:20px;--section:72px;--space-72:48px}
 }
 
-.t-display-xl{font-size:var(--display-xl);line-height:1.25;font-weight:600;letter-spacing:-.035em}
+.t-display-xl{font-size:var(--display-xl);line-height:1.25;font-weight:var(--bold);letter-spacing:-.035em}
 .t-display-md{font-size:var(--display-md);line-height:1.35;font-weight:400;letter-spacing:-.03em}
-.t-heading-1{font-size:var(--heading-1);line-height:1.4;font-weight:600;letter-spacing:-.025em}
-.t-heading-2{font-size:var(--heading-2);line-height:1.45;font-weight:600;letter-spacing:-.02em}
-.t-heading-3{font-size:var(--heading-3);line-height:1.5;font-weight:600;letter-spacing:-.015em}
+.t-heading-1{font-size:var(--heading-1);line-height:1.4;font-weight:var(--bold);letter-spacing:-.025em}
+.t-heading-2{font-size:var(--heading-2);line-height:1.45;font-weight:var(--bold);letter-spacing:-.02em}
+.t-heading-3{font-size:var(--heading-3);line-height:1.5;font-weight:var(--bold);letter-spacing:-.015em}
 .t-body-lg{font-size:var(--body-lg);line-height:1.7;letter-spacing:-.012em}
 .t-body-sm{font-size:var(--body-sm);line-height:1.6}
 .t-label{font-size:var(--label);line-height:24px;letter-spacing:-.008em}
-.t-meta-lg{font:600 var(--meta-lg)/20px var(--font-meta);font-variation-settings:"opsz" 16}
+.t-meta-lg{font:var(--bold) var(--meta-lg)/20px var(--font-meta);font-variation-settings:"opsz" 16}
 .t-meta{font:400 var(--meta)/20px var(--font-meta);font-variation-settings:"opsz" 16}

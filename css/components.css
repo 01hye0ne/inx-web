@@ -2,7 +2,7 @@
    메뉴, 아이콘, 구역 제목, 버튼, 태그, 프로젝트 카드, 푸터와 문의 양식 */
 
 /* 메뉴 */
-.gnb{position:fixed;z-index:20;top:20px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-4);border-radius:var(--radius-bar);background:var(--inverse);color:var(--on-inverse)}
+.gnb{position:fixed;z-index:20;top:20px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-4);border-radius:var(--radius-bar);background:var(--inverse);color:var(--on-inverse);box-shadow:0 0 0 1px rgb(255 255 255/.14)}
 .gnb a{display:flex;align-items:center;height:36px;border-radius:var(--radius-menu)}
 .gnb-link{padding-inline:var(--space-8);font-size:var(--body);letter-spacing:-.008em;white-space:nowrap;transition:background-color .2s}
 .gnb-link:hover{background:rgb(255 255 255/.12)}
@@ -26,7 +26,7 @@
 .folder-back{left:4px;top:6px}
 .folder-sheet{left:5.3px;top:10.4px}
 .folder-front{position:absolute;left:4px;top:10px;width:28px;height:20px;transform-origin:50% 100%}
-.folder-front::after{content:"";position:absolute;inset:0 0 auto;height:1.5px;border-radius:2px 2px 0 0;background:#ffdf7e;opacity:0}
+.folder-front::after{content:"";position:absolute;inset:0 0 auto;bottom:0;border-radius:2px;background:linear-gradient(var(--wisteria) 1px,transparent 1px),linear-gradient(#928fcd,var(--wisteria));opacity:0}
 .mail-back{position:absolute;left:4px;top:8px;width:28px;height:22px;border-radius:2px;background:var(--ground);transition:opacity .3s ease-out}
 .mail-back-open,.mail-front-open{left:4px;top:10px;opacity:0}
 .mail-letter{left:6px;top:8px}
@@ -64,37 +64,41 @@
 .project figure img{width:100%;height:100%;object-fit:cover}
 
 /* 08 문의와 푸터 */
-.foot{display:grid;grid-template-columns:1fr 337px;column-gap:var(--space-32);min-height:444px;padding:var(--space-12) 18px 18px}
-.foot-top{display:grid;grid-template-columns:478px 1fr}
-.foot address{padding-top:4px;font-style:normal;font-size:var(--label);line-height:22px}
-.foot address p+p{margin-top:var(--space-8)}
-.foot address a{display:block;width:max-content}
-.foot nav a{display:block;width:max-content;font-size:var(--label);line-height:18px;padding-block:2px}
-.foot nav li{margin-top:0}
-.foot nav li:last-child{margin-top:6px}
-.foot nav{padding-top:4px}
-.foot a:hover,.send:hover{text-decoration:underline;text-underline-offset:4px}
-.form{font-size:14px;line-height:16px}
-.field{display:flex;align-items:flex-start;min-height:42px;border-bottom:1px solid var(--ink-3)}
-.field:focus-within{border-color:var(--accent);box-shadow:0 1px var(--accent)}
-.field label{flex:none;width:76px;padding-top:12px}
-.field :is(input,textarea){flex:1;width:100%;padding:11px 0 10px;border:0;border-radius:0;background:none;outline:0;resize:none;line-height:20px}
-.field textarea{height:146px}
-.field:has([aria-invalid=true]){border-color:var(--error);box-shadow:0 1px var(--error)}
-.form-end{display:flex;justify-content:space-between;align-items:center}
-.agree{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.agree input{appearance:none;width:12px;height:12px;margin:0;border:1px solid var(--ink);background:none;cursor:pointer}
-.agree input:checked{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ground)}
-.agree input[aria-invalid=true]{border-color:var(--error);outline:1px solid var(--error)}
-.send{min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.foot{background:var(--inverse);color:var(--on-inverse);font-size:var(--label);line-height:24px;letter-spacing:-.008em}
+.foot :focus-visible{outline-color:var(--wisteria)}
+.foot-grid{display:grid;grid-template-columns:453fr 570fr 335px;column-gap:17px;min-height:456px;padding-block:var(--space-24)}
+.foot-page,.foot-contact{display:flex;flex-direction:column;justify-content:space-between}
+.foot nav ul{display:grid;gap:var(--space-4)}
+.foot nav a,.foot address a{display:block;width:max-content}
+.foot nav .foot-doc{display:flex;align-items:center;gap:var(--space-4)}
+.foot-doc .icon{scale:.6667;margin:-6px}
+.foot address{display:grid;align-content:start;gap:5px;font-style:normal}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.wordmark{margin:0 0 -5px 10px}
+.foot-contact{gap:var(--space-12)}
+.form{flex:1;display:flex;flex-direction:column}
+.field{display:flex;align-items:center;gap:10px;min-height:41px;border-bottom:1px solid var(--line-strong)}
+.field:focus-within{border-color:var(--wisteria);box-shadow:0 1px var(--wisteria)}
+.field label{flex:none;width:44px;font:400 var(--meta)/20px var(--font-meta);font-variation-settings:"opsz" 16;letter-spacing:0}
+.field :is(input,textarea){flex:1;width:100%;padding:8px 0;border:0;border-radius:0;background:none;outline:0;resize:none;line-height:24px}
+.field-long{flex:1;flex-direction:column;align-items:stretch;gap:0;min-height:150px;padding-block:8px}
+.field-long label{width:auto}
+.field-long textarea{padding:0}
+.field:has([aria-invalid=true]){border-color:var(--error-soft);box-shadow:0 1px var(--error-soft)}
+.form-end{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.agree{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.agree input{appearance:none;flex:none;width:12px;height:12px;margin:0;border:1px solid currentColor;border-radius:2px;background:none;cursor:pointer}
+.agree input:checked{background:var(--wisteria);border-color:var(--wisteria);box-shadow:inset 0 0 0 2px var(--inverse)}
+.agree input[aria-invalid=true]{border-color:var(--error-soft);outline:1px solid var(--error-soft)}
+.send{padding:4px var(--space-8);border:0;border-radius:0;background:var(--wisteria);color:var(--ink);line-height:24px;cursor:pointer;transition:background-color .2s}
+.send:hover{background:var(--on-inverse)}
 .send::after{content:" →"}
-.status{min-height:20px;line-height:20px;color:var(--ink-3)}
-.status.bad{color:var(--error)}
-.foot-side{display:flex;flex-direction:column;justify-content:space-between}
-.wordmark{font-size:160px;font-weight:500;line-height:1;letter-spacing:-.02em;margin-left:4px;padding-bottom:20px}
-.copy{text-align:right;font-size:var(--label);line-height:18px;padding-bottom:38px}
+.status{padding-block:8px 4px;line-height:20px}
+.status:empty{display:none}
+.status.bad{color:var(--error-soft)}
+.copy{font-size:13px;line-height:20px}
 @media (max-width:1023px){
-  .foot-top{grid-template-columns:1fr 2fr}
+  .foot-grid{grid-template-columns:1fr 1.2fr 335px}
   .project-text{padding:var(--space-32)}
   .project{grid-template-columns:1fr 1fr}
   .project figure{aspect-ratio:auto;position:relative}
@@ -105,19 +109,20 @@
   .project-text{padding:var(--space-24)}
   .project figure{order:-1;aspect-ratio:5/4}
   .head-row{flex-direction:column;align-items:flex-start}
-  .foot{grid-template-columns:1fr;row-gap:var(--space-48);padding:var(--space-32) var(--gutter)}
-  .foot nav a{padding-block:10px;font-size:16px}
-  .foot nav li:last-child{margin-top:0}
-  .field{min-height:48px}
-  .field label{padding-top:16px}
-  .field :is(input,textarea){font-size:16px;padding-block:14px}
-  .foot-side{display:contents}
-  .foot-top{grid-template-columns:1fr 1.6fr}
-  .foot address{padding-top:12px}
-  .foot address a{padding-block:10px}
-  .form{order:1}
-  .wordmark{font-size:120px;order:2;padding:0}
-  .copy{order:3;text-align:left;padding:0}
+  .foot-grid{grid-template-columns:1fr 1.6fr;gap:var(--space-48) var(--space-16);padding-block:var(--space-32)}
+  .foot-page{display:contents}
+  .foot nav ul{gap:0}
+  .foot :is(nav,address) a{padding-block:10px}
+  .foot address{gap:0}
+  .foot address p{padding-block:10px}
+  .foot-contact{grid-column:1/-1}
+  .field{min-height:49px}
+  .field:not(.field-long) label{width:52px}
+  .field :is(input,textarea){font-size:16px}
+  .field-long textarea{min-height:120px}
+  .agree{min-height:44px}
+  .send{min-height:44px;padding-inline:var(--space-16)}
+  .wordmark{grid-column:1/-1;order:1;margin:0}
 }
 @media (max-width:639px){
   .logo{margin:24px 0 0}
@@ -126,7 +131,7 @@
   .gnb a{min-height:44px}
   .icon{margin-block:4px}
   [data-tip]::after{top:auto;bottom:calc(100% + 12px)}
-  .foot{padding-bottom:104px}
+  .foot{padding-bottom:80px}
 }
 [aria-disabled=true]{cursor:default}
 .gnb-link[aria-disabled=true]:hover{background:none}

@@ -191,37 +191,38 @@
   </section>
 </main>
 
-<footer class="wrap foot" id="contact">
-  <div class="foot-side">
-  <div class="foot-top">
-  <nav aria-label="하단 메뉴">
-    <ul>
-      <li><a href="#top">Home</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a role="link" aria-disabled="true" tabindex="0" title="준비 중">Research</a></li>
-      <li><a role="link" aria-disabled="true" tabindex="0" title="준비 중">회사소개서</a></li>
-    </ul>
-  </nav>
-  <address>
-    <p>서울시 중구 남대문로9길 24<br>패스트파이브 711호 (04522)</p>
-    <p><a href="tel:02-6223-6003">02-6223-6003</a><a href="mailto:inx@i-nx.com">inx@i-nx.com</a></p>
-  </address>
-  </div>
-  <p class="wordmark" aria-hidden="true">INX</p>
-  </div>
-  <div class="foot-side">
-  <form class="form" novalidate aria-label="프로젝트 문의">
-    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required data-error="이름을 입력해 주세요."></div>
-    <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required data-error="이메일 주소를 확인해 주세요."></div>
-    <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-    <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required data-error="문의 내용을 입력해 주세요."></textarea></div>
-    <div class="form-end">
-      <label class="agree"><input type="checkbox" name="agree" required data-error="개인정보 처리방침에 동의해 주세요.">I agree to the Privacy Policy</label>
-      <button class="send" type="submit">Send</button>
+<footer class="foot" id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-page">
+      <nav aria-label="하단 메뉴">
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a role="link" aria-disabled="true" tabindex="0" title="준비 중">Research</a></li>
+          <li><a class="foot-doc" role="link" aria-disabled="true" tabindex="0" title="준비 중"><span class="icon folder"><img class="folder-back" src="images/icons/folder-back.svg" width="28" height="24" alt=""><img class="folder-sheet" src="images/icons/folder-sheet.svg" width="26" height="20" alt=""><span class="folder-front"><img src="images/icons/folder-front.svg" width="28" height="20" alt=""></span></span>회사소개서</a></li>
+        </ul>
+      </nav>
+      <img class="wordmark" src="images/wordmark.svg" width="254" height="114" alt="">
     </div>
-    <p class="status" role="status"></p>
-  </form>
-  <p class="copy">©2026 I-NX Inc. All rights reserved.</p>
+    <address>
+      <p>서울시 중구 남대문로9길 24 패스트파이브 711호 (04522)</p>
+      <a href="tel:02-6223-6003">02-6223-6003</a>
+      <a href="mailto:inx@i-nx.com">inx@i-nx.com</a>
+    </address>
+    <div class="foot-contact">
+      <form class="form" novalidate aria-label="프로젝트 문의">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required data-error="이름을 입력해 주세요."></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required data-error="이메일 주소를 확인해 주세요."></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field-long"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required data-error="문의 내용을 입력해 주세요."></textarea></div>
+        <p class="status" role="status"></p>
+        <div class="form-end">
+          <label class="agree"><input type="checkbox" name="agree" required data-error="개인정보 처리방침에 동의해 주세요.">I agree to the Privacy Policy</label>
+          <button class="send" type="submit">Send</button>
+        </div>
+      </form>
+      <p class="copy">©2026 I-NX Inc. All Rights Reserved.</p>
+    </div>
   </div>
 </footer>
 <script src="js/folder.js" defer></script>
