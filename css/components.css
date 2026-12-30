@@ -1,0 +1,133 @@
+/* 여러 페이지가 함께 쓰는 컴포넌트
+   메뉴, 아이콘, 구역 제목, 버튼, 태그, 프로젝트 카드, 푸터와 문의 양식 */
+
+/* 메뉴 */
+.gnb{position:fixed;z-index:20;top:20px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-4);border-radius:var(--radius-bar);background:var(--inverse);color:var(--on-inverse)}
+.gnb a{display:flex;align-items:center;height:36px;border-radius:var(--radius-menu)}
+.gnb-link{padding-inline:var(--space-8);font-size:var(--body);letter-spacing:-.008em;white-space:nowrap;transition:background-color .2s}
+.gnb-link:hover{background:rgb(255 255 255/.12)}
+.gnb-link[aria-current]{background:var(--surface);color:var(--ink)}
+.gnb :focus-visible{outline-color:#c3c1e0;outline-offset:2px}
+
+/* 아이콘 이름: 호버하거나 키보드로 초점이 가면 메뉴 아래에 캡슐로 뜬다 */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip) / "";position:absolute;top:calc(100% + 12px);left:50%;padding:4px 12px;border-radius:999px;background:var(--inverse);color:var(--on-inverse);font-size:var(--label);line-height:24px;letter-spacing:-.008em;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-6px);transition:opacity .2s ease-out,transform .2s ease-out}
+[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+@media (hover:hover){
+  [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+}
+
+/* 메뉴 아이콘: 피그마의 상태별 SVG를 겹쳐 두고 0.3초 ease-out으로 바꾼다 */
+.icon{position:relative;display:block;width:36px;height:36px;overflow:hidden;flex:none}
+.icon img{position:absolute;max-width:none;transition:opacity .3s ease-out,transform .3s ease-out}
+
+/* 폴더는 뒤판, 종이, 앞판 세 조각이다. 단계별 위치는 js/folder.js에 있다 */
+.folder img{transition:none}
+.folder-back{left:4px;top:6px}
+.folder-sheet{left:5.3px;top:10.4px}
+.folder-front{position:absolute;left:4px;top:10px;width:28px;height:20px;transform-origin:50% 100%}
+.folder-front::after{content:"";position:absolute;inset:0 0 auto;height:1.5px;border-radius:2px 2px 0 0;background:#ffdf7e;opacity:0}
+.mail-back{position:absolute;left:4px;top:8px;width:28px;height:22px;border-radius:2px;background:var(--ground);transition:opacity .3s ease-out}
+.mail-back-open,.mail-front-open{left:4px;top:10px;opacity:0}
+.mail-letter{left:6px;top:8px}
+.mail-front-close{left:4px;top:8px}
+.gnb a:is(:hover,:focus-visible) :is(.mail-back,.mail-front-close){opacity:0}
+.gnb a:is(:hover,:focus-visible) :is(.mail-back-open,.mail-front-open){opacity:1}
+.gnb a:is(:hover,:focus-visible) .mail-letter{transform:translateY(-6px)}
+.logo{display:inline-flex;align-items:center;gap:5px;margin:27px 0 0 20px}
+.head{display:grid;gap:var(--space-32);margin-bottom:var(--space-72)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-32)}
+.head-row .head{margin:0}
+.head-row{margin-bottom:var(--space-72)}
+.arrow::before{content:"→";margin-right:10px}
+.btn{flex:none;display:inline-flex;align-items:center;min-height:58px;padding-inline:var(--space-24);border:1px solid var(--ink-3);border-radius:var(--radius-card);background:var(--surface);font-size:16px;line-height:19px;transition:background-color .2s,color .2s}
+.btn:hover{background:var(--inverse);color:var(--on-inverse)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.tags li{padding-inline:var(--space-8);border:1px solid var(--line);border-radius:var(--radius-tag);background:var(--surface);color:var(--ink-2);font-size:var(--body-sm);line-height:1.6;white-space:nowrap}
+
+/* 05 프로젝트 */
+.projects{display:grid;gap:var(--space-16)}
+.project{position:relative;display:grid;grid-template-columns:734fr 639fr}
+.project-text{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-48);border-radius:var(--radius-card);background:var(--surface)}
+.project-meta{display:flex;justify-content:space-between;color:var(--accent)}
+.project-lead{flex:1;display:grid;align-content:start;gap:var(--space-8);padding-bottom:var(--space-16);color:var(--ink-2)}
+.project-lead h3{color:var(--ink)}
+.project dl>div{display:grid;gap:var(--space-4);padding-block:var(--space-16);border-top:1px solid var(--line)}
+.project dt{color:var(--ink-3)}
+.project dd{color:var(--ink-2)}
+.project-more{align-self:flex-start;font-size:16px;line-height:19px}
+.project-more::after{content:"";position:absolute;inset:0}
+.project:has(.project-more:hover) .project-more{text-decoration:underline;text-underline-offset:5px}
+.project-more:focus-visible{outline:0}
+.project-more:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.project figure{aspect-ratio:5/4;overflow:hidden}
+.project figure img{width:100%;height:100%;object-fit:cover}
+
+/* 08 문의와 푸터 */
+.foot{display:grid;grid-template-columns:1fr 337px;column-gap:var(--space-32);min-height:444px;padding:var(--space-12) 18px 18px}
+.foot-top{display:grid;grid-template-columns:478px 1fr}
+.foot address{padding-top:4px;font-style:normal;font-size:var(--label);line-height:22px}
+.foot address p+p{margin-top:var(--space-8)}
+.foot address a{display:block;width:max-content}
+.foot nav a{display:block;width:max-content;font-size:var(--label);line-height:18px;padding-block:2px}
+.foot nav li{margin-top:0}
+.foot nav li:last-child{margin-top:6px}
+.foot nav{padding-top:4px}
+.foot a:hover,.send:hover{text-decoration:underline;text-underline-offset:4px}
+.form{font-size:14px;line-height:16px}
+.field{display:flex;align-items:flex-start;min-height:42px;border-bottom:1px solid var(--ink-3)}
+.field:focus-within{border-color:var(--accent);box-shadow:0 1px var(--accent)}
+.field label{flex:none;width:76px;padding-top:12px}
+.field :is(input,textarea){flex:1;width:100%;padding:11px 0 10px;border:0;border-radius:0;background:none;outline:0;resize:none;line-height:20px}
+.field textarea{height:146px}
+.field:has([aria-invalid=true]){border-color:var(--error);box-shadow:0 1px var(--error)}
+.form-end{display:flex;justify-content:space-between;align-items:center}
+.agree{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.agree input{appearance:none;width:12px;height:12px;margin:0;border:1px solid var(--ink);background:none;cursor:pointer}
+.agree input:checked{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ground)}
+.agree input[aria-invalid=true]{border-color:var(--error);outline:1px solid var(--error)}
+.send{min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.send::after{content:" →"}
+.status{min-height:20px;line-height:20px;color:var(--ink-3)}
+.status.bad{color:var(--error)}
+.foot-side{display:flex;flex-direction:column;justify-content:space-between}
+.wordmark{font-size:160px;font-weight:500;line-height:1;letter-spacing:-.02em;margin-left:4px;padding-bottom:20px}
+.copy{text-align:right;font-size:var(--label);line-height:18px;padding-bottom:38px}
+@media (max-width:1023px){
+  .foot-top{grid-template-columns:1fr 2fr}
+  .project-text{padding:var(--space-32)}
+  .project{grid-template-columns:1fr 1fr}
+  .project figure{aspect-ratio:auto;position:relative}
+  .project figure img{position:absolute;inset:0}
+}
+@media (max-width:767px){
+  .project{grid-template-columns:1fr}
+  .project-text{padding:var(--space-24)}
+  .project figure{order:-1;aspect-ratio:5/4}
+  .head-row{flex-direction:column;align-items:flex-start}
+  .foot{grid-template-columns:1fr;row-gap:var(--space-48);padding:var(--space-32) var(--gutter)}
+  .foot nav a{padding-block:10px;font-size:16px}
+  .foot nav li:last-child{margin-top:0}
+  .field{min-height:48px}
+  .field label{padding-top:16px}
+  .field :is(input,textarea){font-size:16px;padding-block:14px}
+  .foot-side{display:contents}
+  .foot-top{grid-template-columns:1fr 1.6fr}
+  .foot address{padding-top:12px}
+  .foot address a{padding-block:10px}
+  .form{order:1}
+  .wordmark{font-size:120px;order:2;padding:0}
+  .copy{order:3;text-align:left;padding:0}
+}
+@media (max-width:639px){
+  .logo{margin:24px 0 0}
+  /* 휴대폰에서는 메뉴를 엄지가 닿는 아래쪽에 둔다 */
+  .gnb{top:auto;bottom:max(16px,env(safe-area-inset-bottom));gap:var(--space-8);width:max-content}
+  .gnb a{min-height:44px}
+  .icon{margin-block:4px}
+  [data-tip]::after{top:auto;bottom:calc(100% + 12px)}
+  .foot{padding-bottom:104px}
+}
+[aria-disabled=true]{cursor:default}
+.gnb-link[aria-disabled=true]:hover{background:none}
+.foot [aria-disabled=true]:hover{text-decoration:none}

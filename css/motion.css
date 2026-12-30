@@ -1,0 +1,52 @@
+/* 움직임. 레퍼런스별 출처와 이유는 docs/02-references.md의 "모션"에 있다.
+   원칙: 스크롤하거나 가리킬 때만 움직이고, 저절로 계속 움직이는 것은 두지 않는다.
+   '동작 줄이기'를 켰거나 JS가 없으면 처음부터 다 보이는 정지 화면이 된다(html.motion이 붙지 않음). */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+
+/* 1 제목: 줄마다 아래에서 올라온다 (Oxnod) */
+.motion .line{display:block;overflow:clip;overflow-clip-margin:.05em}
+.motion .line>span{display:block;transform:translateY(110%) rotate(2deg);transform-origin:0 100%;transition:transform .9s var(--ease) calc(var(--i)*.09s)}
+.motion .in .line>span{transform:none}
+
+/* 2 프로젝트 카드: 화면에 붙어 있고 다음 카드가 위로 덮는다 (Oxnod). --p는 덮인 정도(0~1), js/motion.js가 넣는다 */
+@media (min-width:1024px) and (min-height:680px){
+  .motion .project{position:sticky;top:84px;transform-origin:50% 0;transform:scale(calc(1 - .05*var(--p,0)));opacity:calc(1 - .7*var(--p,0))}
+  .motion .project.covered{opacity:0}
+}
+
+/* 3 일하는 방식: 글이 바깥에서 가운데 이미지 쪽으로 모인다 (Oxnod, 우리 '펼침과 모음') */
+.motion .step :is(img,div){opacity:0;transition:opacity .8s ease-out,transform 1s var(--ease)}
+.motion .step div{transform:translateX(72px)}
+.motion .step:nth-child(even) div{transform:translateX(-72px)}
+.motion .step.in :is(img,div){opacity:1;transform:none}
+
+/* 4 고객사: 스크롤하는 만큼 두 줄이 서로 반대로 움직인다 (Oxnod). --x는 js/motion.js가 넣는다 */
+@media (min-width:1200px){
+  .motion .client-rows ul{transform:translateX(calc(var(--x,0)*(var(--tile) + 12px)*-1.5))}
+  .motion .client-rows ul+ul{transform:translateX(calc((1 - var(--x,0))*(var(--tile) + 12px)*-1.5))}
+}
+.client-rows .copy-tile{display:none}
+@media (min-width:1200px){.motion .client-rows .copy-tile{display:grid}}
+
+/* 5 메뉴: 맨 위를 벗어나면 조금 작아진다 (Braz de Pina) */
+@media (min-width:640px){
+  .motion .gnb{transform-origin:50% 0;transition:scale .5s var(--ease)}
+  .motion .gnb.small{scale:.9}
+}
+
+/* 6 가리킬 때: 이미지 살짝 확대(pxd), 밑줄이 그어지고 화살표가 나아감(Programatório) */
+.project figure img{transition:transform .8s var(--ease)}
+.project:has(.project-more:hover) figure img{transform:scale(1.03)}
+.arrow::before,.send::after{display:inline-block;white-space:pre;transition:transform .4s var(--ease)}
+.btn:hover::before,.project:has(.project-more:hover) .project-more::before,.send:hover::after{transform:translateX(4px)}
+.project-more,.foot a,.send{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.project:has(.project-more:hover) .project-more,.foot a:not([aria-disabled]):hover,.send:hover{text-decoration:none;background-size:100% 1px}
+.project-more{padding-bottom:3px;margin-bottom:-3px}
+
+@media (max-width:767px){
+  .motion .step :is(div,div:nth-child(n)){transform:translateY(24px)}
+  .motion .step.in div{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .project:has(.project-more:hover) figure img{transform:none}
+}

@@ -1,0 +1,74 @@
+/* 홈에만 쓰는 배치 */
+
+/* 01 첫 화면 */
+.hero{height:780px}
+
+/* 02 소개 */
+.intro{display:grid;grid-template-columns:456fr 920fr;gap:var(--space-16);padding-block:var(--space-48)}
+.intro>*{grid-row:1;grid-column:2}
+.intro .fields{grid-column:1}
+.fields ul{padding-top:var(--space-4)}
+.fields li{padding-block:var(--space-4)}
+.intro h1{color:var(--accent)}
+.intro .t-body-lg{margin-top:var(--space-8)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-16);margin-top:var(--space-24);padding-top:var(--space-12);border-top:1px solid var(--line)}
+.stats dd{margin-top:var(--space-16)}
+
+/* 06 서비스 */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-16)}
+.service img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.service h3{margin-top:var(--space-24)}
+.service p{margin-top:var(--space-4);color:var(--ink-3)}
+.service .tags{margin-top:var(--space-8)}
+
+/* 일하는 방식: 이미지는 화면 가운데 줄에 서고 글이 오른쪽, 왼쪽으로 번갈아 놓인다 */
+.approach{padding-bottom:calc(var(--section)*2)}
+.approach .head{text-align:center;margin-bottom:96px}
+.steps{display:grid;gap:42px}
+.step{display:grid;grid-template-columns:1fr 336px 1fr}
+.step img{grid-column:2;grid-row:1;width:336px;height:336px;object-fit:cover}
+.step div{grid-column:3;grid-row:1;padding:var(--space-32)}
+.step:nth-child(even) div{grid-column:1}
+.step h3{margin-top:15px}
+.step p:last-child{margin-top:15px;color:var(--ink-3)}
+
+/* 고객사: 칸이 화면 양끝까지 이어지고 둘째 줄은 22px 밀린다 */
+.clients{overflow:clip}
+.client-rows{--tile:calc((100vw - 24px)/6);display:grid;gap:14px}
+.client-rows ul{display:flex;gap:12px}
+.client-rows ul+ul{margin-left:22px}
+.client-rows li{flex:none;width:var(--tile);aspect-ratio:236/134;display:grid;place-items:center;padding:var(--space-12);border-radius:var(--radius-card);background:var(--ground);color:var(--ink-3);text-align:center;font-size:var(--label)}
+@media (max-width:1199px){
+  .client-rows{padding-inline:var(--gutter);gap:12px}
+  .client-rows ul{display:grid;grid-template-columns:repeat(3,1fr)}
+  .client-rows ul+ul{margin-left:0}
+  .client-rows li{width:auto;aspect-ratio:auto;min-height:96px}
+}
+@media (max-width:1023px){
+  .hero{height:620px}
+  .intro{grid-template-columns:1fr 3fr}
+  .step{grid-template-columns:1fr 240px 1fr}
+  .step img{width:240px;height:240px}
+  .step div{padding:0 var(--space-24)}
+}
+@media (max-width:767px){
+  .services{grid-template-columns:1fr;gap:var(--space-48)}
+  .service img{aspect-ratio:5/4}
+  .step,.step:nth-child(even){grid-template-columns:1fr}
+  .step :is(img,div),.step:nth-child(even) div{grid-column:1;grid-row:auto}
+  .step{gap:var(--space-24)}
+  .step img{width:100%;height:auto;aspect-ratio:1}
+  .step div{padding:0}
+  .steps{gap:var(--space-48)}
+  .approach{padding-bottom:var(--section)}
+  .approach .head{margin-bottom:var(--space-48)}
+}
+@media (max-width:639px){
+  .hero{height:72svh}
+  .intro{grid-template-columns:1fr;gap:var(--space-32)}
+  .intro>*,.intro .fields{grid-area:auto}
+  .fields ul{display:flex;flex-wrap:wrap;gap:0 var(--space-16);padding-top:0}
+  .stats{gap:var(--space-8)}
+  .stats dt{min-height:40px;line-height:20px;font-size:14px}
+  .client-rows ul{grid-template-columns:repeat(2,1fr)}
+}
