@@ -17,23 +17,23 @@
   [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
 }
 
-/* 메뉴 아이콘: 피그마의 상태별 SVG를 겹쳐 두고 0.3초 ease-out으로 바꾼다 */
+/* 메뉴 아이콘: 조각을 겹쳐 두고 js/icons.js가 단계별로 움직인다 */
 .icon{position:relative;display:block;width:36px;height:36px;overflow:hidden;flex:none}
-.icon img{position:absolute;max-width:none;transition:opacity .3s ease-out,transform .3s ease-out}
+.icon img{position:absolute;max-width:none}
 
-/* 폴더는 뒤판, 종이, 앞판 세 조각이다. 단계별 위치는 js/folder.js에 있다 */
-.folder img{transition:none}
+/* 폴더는 뒤판, 종이, 앞판 세 조각이다. 단계별 위치는 js/icons.js에 있다 */
 .folder-back{left:4px;top:6px}
 .folder-sheet{left:5.3px;top:10.4px}
 .folder-front{position:absolute;left:4px;top:10px;width:28px;height:20px;transform-origin:50% 100%}
 .folder-front::after{content:"";position:absolute;inset:0 0 auto;bottom:0;border-radius:2px;background:linear-gradient(var(--wisteria) 1px,transparent 1px),linear-gradient(#928fcd,var(--wisteria));opacity:0}
-.mail-back{position:absolute;left:4px;top:8px;width:28px;height:22px;border-radius:2px;background:var(--ground);transition:opacity .3s ease-out}
-.mail-back-open,.mail-front-open{left:4px;top:10px;opacity:0}
-.mail-letter{left:6px;top:8px}
-.mail-front-close{left:4px;top:8px}
-.gnb a:is(:hover,:focus-visible) :is(.mail-back,.mail-front-close){opacity:0}
-.gnb a:is(:hover,:focus-visible) :is(.mail-back-open,.mail-front-open){opacity:1}
-.gnb a:is(:hover,:focus-visible) .mail-letter{transform:translateY(-6px)}
+
+/* 편지는 뒷면, 편지지, 앞면, 뚜껑 네 조각이다. 뚜껑은 윗변을 축으로 젖혀지고, 반쯤 넘어가면 편지지 뒤로 간다 */
+.mail>*{position:absolute;left:4px;top:8px}
+.mail-back{width:28px;height:22px;border-radius:2px;background:var(--ground)}
+.mail .mail-letter{left:6px;z-index:2}
+.mail-front{z-index:3}
+.mail-flap{z-index:4;width:28px;height:16px;transform-origin:50% 0}
+.mail-flap-in{opacity:0}
 .logo{display:inline-flex;align-items:center;gap:5px;margin:27px 0 0 20px}
 .head{display:grid;gap:var(--space-32);margin-bottom:var(--space-72)}
 .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-32)}
