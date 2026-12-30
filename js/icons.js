@@ -57,10 +57,10 @@ const ENVELOPE = [
   { at: 0,    body: 0,   flap: 0,   letter: 0,     turn: 0 },                                    // 1 닫힘
   { at: 0.12, body: 1.2, flap: 12,  letter: 0,     turn: 0,  ease: 'ease-in' },                  // 2 살짝 눌리며 뚜껑이 들림
   { at: 0.27, body: 3,   flap: 90,  letter: 0,     turn: 0,  ease: 'ease-out' },                 // 3 뚜껑이 곧게 섬
-  { at: 0.46, body: 5,   flap: 180, letter: 0.5,   turn: 0,  ease: 'cubic-bezier(.3,0,.2,1)' },  // 4 뚜껑이 다 젖혀짐
-  { at: 0.72, body: 5.6, flap: 180, letter: -11.5, turn: -5 },                                   // 5 편지지가 튀어 오름
-  { at: 0.87, body: 4.8, flap: 180, letter: -8,    turn: 2 },                                    // 6 되돌아 내려옴
-  { at: 1,    body: 5,   flap: 180, letter: -9,    turn: 0 },                                    // 7 자리를 잡음
+  { at: 0.46, body: 5,   flap: 196, letter: 0.5,   turn: 0,  ease: 'cubic-bezier(.3,0,.2,1)' },  // 4 뚜껑이 뒤로 다 젖혀짐
+  { at: 0.72, body: 5.6, flap: 196, letter: -11.5, turn: -5 },                                   // 5 편지지가 튀어 오름
+  { at: 0.87, body: 4.8, flap: 196, letter: -8,    turn: 2 },                                    // 6 되돌아 내려옴
+  { at: 1,    body: 5,   flap: 196, letter: -9,    turn: 0 },                                    // 7 자리를 잡음
 ];
 
 for (const icon of document.querySelectorAll('.mail')) {
